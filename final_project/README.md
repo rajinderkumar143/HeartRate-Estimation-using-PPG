@@ -1,44 +1,31 @@
-# Heart Rate Estimation from Video (rPPG) — Ready-to-run project
+# Heart Rate Estimation from Video
 
-## What's in this folder
-- `final_model_prediction.ipynb` — the fixed, runnable notebook
-- `DatasetVideoFiles/` — the 51 videos from your zip (1.mp4 ... 51.mp4)
-- `ProjectDatasetReadings.xlsx` — the heart-rate labels (FileName, Age, Gender, Heart Rate)
+This folder is the runnable project described in the repository-level [README](../README.md). It contains the complete rPPG notebook, the Streamlit application, the 51 bundled videos, labels, trained checkpoint, and evaluation artifacts.
 
-## Why the original notebook couldn't run
-The original notebook's first two cells trained on a separate dataset (`PPG-BP dataset.xlsx`,
-sheet `"cardiovascular dataset"`, plus a folder of `.txt` PPG signal files) that was never
-part of your upload. Those cells have been removed. The rest of the notebook — the part that
-trains directly on your video files — has been fixed and kept, since it matches your data exactly
-(all 51 videos have a matching label, verified).
+## Quick Start
 
-## How to run
-1. Install dependencies:
-   ```
-   pip install torch opencv-python pandas numpy scikit-learn scipy matplotlib openpyxl
-   ```
-2. Keep the folder structure as-is (notebook, `DatasetVideoFiles/`, and the `.xlsx` all side by side).
-3. Open `final_model_prediction.ipynb` in Jupyter and run all cells top to bottom.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-## Streamlit dashboard
+For model training and the full signal-processing walkthrough, open `final_model_prediction.ipynb` and run its cells from top to bottom. Begin with a small epoch count such as 5 or 20 before attempting the 200-epoch configuration.
 
-The responsive dashboard exposes the trained CNN + self-attention model, classical PCA/FFT
-baseline, quality checks, performance charts, downloadable results, and local inference history.
+## Main Components
 
-1. Install the dashboard dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
-2. Start the application from this directory:
-   ```
-   streamlit run app.py
-   ```
-3. Open the local URL shown in the terminal. Upload an MP4/AVI video and select the estimator.
+- `app.py`: Streamlit inference dashboard with deep and classical estimators.
+- `final_model_prediction.ipynb`: dataset loading, ROI feature extraction, CNN/self-attention training, evaluation, classical rPPG baseline, and visual walkthrough.
+- `DatasetVideoFiles/`: 51 MP4 recordings.
+- `ProjectDatasetReadings.xlsx`: filename-to-heart-rate labels.
+- `hr_model_self_attention_best.pth`: saved PyTorch state dictionary.
+- `evaluation_results.csv`: deep estimator output.
+- `classical_rppg_results.csv`: PCA/FFT baseline output.
 
-This is an rPPG research prototype, not a medical device. Do not use its output for diagnosis or
-treatment decisions.
+## Important Evaluation Note
 
-## Note on runtime
-Training for the full 200 epochs (the original "best accuracy" setting) takes roughly an hour on a
-single CPU core (~20-25s/epoch for this 51-video dataset). Set `EPOCHS = 20` first to confirm
-everything runs end-to-end in a few minutes, then set it back to 200 (or run on a GPU) for the real result.
+The notebook creates an 80/20 training/validation split, then its final evaluation function runs across all videos. The checked-in evaluation CSV should therefore be treated as a project reference artifact, not as a strictly held-out test result. For a formal study, use a subject-independent test set or cross-validation.
+
+This is a research prototype and not a medical device. Do not use its output for diagnosis or treatment decisions.
