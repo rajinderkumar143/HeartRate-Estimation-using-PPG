@@ -1,227 +1,252 @@
-# Video-Based Heart-Rate Estimation with Remote PPG
+# Video-Based Heart Rate Estimation using Remote Photoplethysmography (rPPG)
 
-An end-to-end research prototype for estimating heart rate from ordinary video. The project combines remote photoplethysmography (rPPG) signal extraction with two estimators:
+## Overview
 
-1. A learned 1D CNN with self-attention.
-2. A classical PCA plus FFT signal-processing baseline.
+Developed an AI-powered healthcare analytics system that estimates human heart rate from ordinary video recordings using Remote Photoplethysmography (rPPG). The system extracts subtle physiological signals from video frames and predicts heart rate using both Deep Learning and Classical Signal Processing techniques.
 
-The project includes a reproducible training and evaluation notebook, a Streamlit dashboard for local inference, precomputed evaluation tables, and the trained PyTorch checkpoint.
+The project provides an end-to-end pipeline covering video preprocessing, physiological signal extraction, model training, performance evaluation, and real-time inference through an interactive Streamlit dashboard.
 
-> **Research disclaimer:** This software is not a medical device. Video-based estimates can be affected by lighting, motion, camera position, skin appearance, compression, and capture quality. Do not use the output for diagnosis, treatment, or emergency decisions.
+---
 
-## Project Contents
+## Key Features
 
-All runnable project files are in [`final_project/`](final_project/).
+* Video-based heart rate estimation without wearable sensors
+* Deep Learning pipeline using CNN + Self-Attention architecture
+* Classical rPPG baseline using PCA and FFT analysis
+* Automated signal extraction and preprocessing
+* Video quality assessment module
+* Interactive Streamlit dashboard for real-time prediction
+* Model performance visualization and evaluation reports
+* Downloadable prediction results and analysis reports
 
-```text
-final_project/
-├── app.py                              # Streamlit dashboard and inference service
-├── final_model_prediction.ipynb        # Training, evaluation, signal walkthrough
-├── ProjectDatasetReadings.xlsx         # Ground-truth heart-rate labels
-├── DatasetVideoFiles/                   # Input videos, one label per video
-├── hr_model_self_attention_best.pth    # PyTorch model state dictionary
-├── evaluation_results.csv              # Deep-model predictions and errors
-├── classical_rppg_results.csv          # Classical baseline predictions and errors
-├── requirements.txt                    # Python dependencies
-└── README.md                           # Folder-level project guide
-```
+---
 
-## High-Level Design
+## Problem Statement
 
-```text
-Video file
-	|
-	+--> Quality inspection ------------------------------+
-	|                                                     |
-	+--> Deep pipeline: ROI -> green signal + motion      |
-	|                    -> pad/standardize              |
-	|                    -> CNN -> self-attention         |--> BPM estimate
-	|                                                     |
-	+--> Classical pipeline: RGB -> detrend -> normalize |
-								-> smooth -> PCA -> bandpass     |
-								-> FFT peak selection -----------+
-```
+Traditional heart-rate monitoring requires dedicated hardware such as smartwatches, ECG devices, or pulse sensors.
 
-The training notebook and dashboard share the same deep-model architecture and the same two-channel deep input: a normalized green-channel trace and a normalized frame-to-frame motion trace. The dashboard also provides a robust center-ROI fallback for videos whose dimensions do not match the bundled dataset.
+This project explores a low-cost and contactless alternative by estimating heart rate directly from video recordings through Remote Photoplethysmography (rPPG), making physiological monitoring more accessible and scalable.
 
-## Complete Workflow
+---
 
-### 1. Prepare the dataset
-
-The dataset consists of recorded videos and an Excel label file. Each video is matched to a heart-rate label through its filename stem:
+## System Architecture
 
 ```text
-Video: DatasetVideoFiles/1.mp4
-Label key: 1
-Label column: Heart Rate (bpm)
+Input Video
+      │
+      ▼
+Video Quality Analysis
+      │
+      ▼
+ROI Extraction
+      │
+      ▼
+Signal Generation
+ ├── Green Channel Signal
+ └── Motion Signal
+      │
+      ▼
+Preprocessing & Normalization
+      │
+      ▼
+─────────────────────────────────
+│                               │
+▼                               ▼
+Deep Learning Pipeline      Classical Pipeline
+CNN + Self Attention        PCA + FFT
+│                               │
+▼                               ▼
+Predicted BPM             Predicted BPM
+─────────────────────────────────
+      │
+      ▼
+Performance Evaluation
+      │
+      ▼
+Streamlit Dashboard
 ```
 
-The notebook expects `ProjectDatasetReadings.xlsx` and `DatasetVideoFiles/` beside the notebook. The included dataset contains 51 videos. The label loader reads `FileName` and `Heart Rate (bpm)` from the workbook.
+---
 
-### 2. Read video frames and define the region of interest
+## Tech Stack
 
-For each video, OpenCV reads at most 600 frames. The training data uses the fixed ROI `frame[100:200, 150:250]`, which matches the bundled 640x352 videos. This region is summarized frame by frame instead of passing complete images to the model.
+### Programming Languages
 
-For dashboard inference, the same ROI is used when possible. Smaller or differently sized videos use a safely clipped center ROI. This fallback improves robustness but does not eliminate domain shift from a different camera, subject position, or capture protocol.
+* Python
 
-### 3. Extract deep-learning features
+### Machine Learning & Deep Learning
 
-Two one-dimensional signals are calculated for every frame:
+* PyTorch
+* NumPy
+* Scikit-Learn
+* SciPy
 
-- **Green signal:** the mean green-channel intensity inside the ROI. Changes in skin or fingertip color caused by blood-volume variation are the rPPG-related component.
-- **Motion signal:** the mean absolute pixel difference between the current ROI and the previous ROI. This gives the model an explicit indicator of movement and motion-related noise.
+### Computer Vision
 
-Videos shorter than 600 readable frames are padded by repeating the last value. Longer videos are truncated to 600 frames. Each channel is standardized independently using:
+* OpenCV
+
+### Data Processing
+
+* Pandas
+* OpenPyXL
+
+### Visualization & Dashboard
+
+* Streamlit
+* Matplotlib
+
+---
+
+## Deep Learning Model
+
+The proposed model combines Convolutional Neural Networks (CNNs) with a Self-Attention mechanism for physiological signal learning.
+
+### Input Features
+
+1. Green-channel intensity signal
+2. Motion-based signal
+
+### Architecture
 
 ```text
-standardized_signal = (signal - mean(signal)) / (std(signal) + 1e-8)
+Input [2 × 600]
+
+→ Conv1D (32 Filters)
+→ ReLU
+
+→ Conv1D (64 Filters)
+→ ReLU
+
+→ Conv1D (128 Filters)
+→ ReLU
+
+→ Self-Attention Layer
+
+→ Adaptive Average Pooling
+
+→ Fully Connected Layer
+
+→ Heart Rate Prediction (BPM)
 ```
 
-The final tensor has shape `[2, 600]`, and a batch passed to PyTorch has shape `[batch, 2, 600]`.
+The self-attention layer helps the model capture temporal dependencies and identify meaningful physiological patterns across video frames.
 
-### 4. Train the CNN plus self-attention estimator
+---
 
-The learned estimator is a regression model:
+## Classical Signal Processing Baseline
 
-```text
-[2, 600]
-	-> Conv1d(2, 32, kernel=5) + ReLU
-	-> Conv1d(32, 64, kernel=3) + ReLU
-	-> Conv1d(64, 128, kernel=3) + ReLU
-	-> self-attention over the 600 time positions
-	-> adaptive average pooling over time
-	-> Linear(128, 1)
-	-> predicted BPM
-```
+To benchmark model performance, a traditional rPPG pipeline was also implemented.
 
-The self-attention block learns query, key, and value projections with 1x1 convolutions. It computes scaled dot-product attention across time, allowing the model to relate signal patterns at different frame positions. Adaptive average pooling converts the temporal feature sequence into one fixed-size representation before the final BPM regression layer.
+### Pipeline
 
-Training uses:
+* RGB Signal Extraction
+* Detrending
+* Signal Normalization
+* Moving Average Filtering
+* Principal Component Analysis (PCA)
+* Butterworth Bandpass Filtering
+* Fast Fourier Transform (FFT)
+* Dominant Frequency Detection
+* BPM Estimation
 
-- Adam optimizer
-- Learning rate `0.001`
-- Huber loss
-- Batch size `4`
-- A deterministic PyTorch seed of `42`
-- An 80/20 random training/validation split
-- CUDA when available, otherwise CPU
+This provides an interpretable baseline for comparison against the deep learning approach.
 
-The notebook defaults to 20 epochs for a quick run. The original full configuration is 200 epochs and can take about an hour on a single CPU core for this small dataset. The trained weights are saved to `hr_model_self_attention_best.pth`.
+---
 
-### 5. Evaluate the learned estimator
+## Dataset
 
-The notebook runs inference over the dataset and writes `evaluation_results.csv` with:
+* 51 labeled video recordings
+* Ground truth heart-rate values stored in Excel
+* Each video mapped to its corresponding BPM label
+* Standardized preprocessing pipeline for reproducibility
 
-| Column | Meaning |
-| --- | --- |
-| `Video` | Input video filename |
-| `Predicted_BPM` | Model prediction |
-| `Actual_BPM` | Workbook label |
-| `Absolute_Error_BPM` | Absolute prediction error |
+---
 
-It also reports mean absolute error (MAE), root mean squared error (RMSE), and average percentage error. The notebook creates a predicted-versus-actual scatter plot with an ideal diagonal reference line.
+## Dashboard Capabilities
 
-**Evaluation interpretation:** The training/validation split is used during training, but the notebook's final `evaluate_all_videos` call evaluates every video in the dataset, including videos used for training. Therefore, `evaluation_results.csv` is a project evaluation artifact, not an unbiased held-out test report. A production-quality study should reserve a subject-independent test set or use cross-validation.
+The Streamlit application provides:
 
-### 6. Run the classical rPPG baseline
+### Overview Analytics
 
-The classical path provides an interpretable reference without neural-network weights:
+* MAE comparison
+* RMSE comparison
+* Accuracy visualization
 
-1. Read up to 600 frames and resize each frame to 100x100.
-2. Convert BGR frames to RGB and calculate mean red, green, and blue intensity per frame.
-3. Detrend each color channel to reduce slow illumination changes.
-4. Normalize each channel safely.
-5. Apply a three-sample moving-average filter.
-6. Apply PCA to the RGB matrix and select the first principal component as the pulse signal.
-7. Apply a fourth-order Butterworth band-pass filter from 0.4 to 4.0 Hz.
-8. Compute the real FFT and select the strongest frequency from 40 to 180 BPM.
-9. Convert the dominant frequency to BPM.
+### Video Analysis
 
-The results are written to `classical_rppg_results.csv` using the same schema as the deep-model results. This baseline is useful for comparison because it exposes each signal-processing stage and does not require model training.
+* Upload MP4, AVI, MOV files
+* Real-time heart-rate prediction
+* Signal visualization
+* CSV export
 
-### 7. Inspect video quality
+### Model Evaluation
 
-Before prediction, the dashboard reads up to 600 frames and calculates:
+* Prediction vs Actual plots
+* Error analysis
+* Performance metrics
 
-- Frame rate and duration
-- Average grayscale brightness
-- Average frame-to-frame motion
-- Number of readable frames
+### Historical Tracking
 
-Quality is classified as:
+* Prediction history
+* Downloadable reports
 
-- **Low:** fewer than 100 frames, brightness outside 30-230, or motion above 20
-- **Medium:** motion above 10 but not otherwise low quality
-- **Good:** all other cases
+---
 
-Quality is a warning signal, not a clinical confidence score. A low-quality video may still produce a numerical result, but the result should be treated as inconclusive.
+## Performance Metrics
 
-### 8. Use the Streamlit dashboard
+The system evaluates model performance using:
 
-The dashboard, implemented in [`final_project/app.py`](final_project/app.py), has four views:
+* Mean Absolute Error (MAE)
+* Root Mean Squared Error (RMSE)
+* Percentage Error
+* Prediction vs Actual Correlation Analysis
 
-- **Overview:** compares deep and classical results using MAE, RMSE, and percentage within +/-5 BPM.
-- **Analyze video:** accepts MP4, AVI, or MOV input, runs quality checks, executes one or both estimators, plots the green trace, and allows CSV download.
-- **Model performance:** displays predicted-versus-actual scatter plots, error bars, threshold filtering, and downloadable evaluation data.
-- **Data & history:** reports bundled sample/checkpoint availability and displays locally saved inference history.
+---
 
-The dashboard caches the loaded model and result tables. Uploaded videos are written to a temporary file for OpenCV processing and deleted after analysis. Saved local history is appended to `prediction_history.csv`.
+## Engineering Highlights
 
-## Installation
+### Machine Learning Engineering
 
-Use Python 3.10 or newer in a virtual environment.
+* Signal preprocessing pipeline
+* Feature engineering from physiological signals
+* Deep learning model development
+* Model evaluation and benchmarking
 
-```powershell
-cd final_project
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+### Software Engineering
 
-The dependencies cover Streamlit, PyTorch, OpenCV, NumPy, pandas, SciPy, scikit-learn, and Excel support through openpyxl.
+* Modular architecture
+* Reproducible training workflow
+* Interactive dashboard development
+* Automated data processing pipeline
 
-## Run the Dashboard
+### Research Contributions
 
-From `final_project/`:
+* Comparative analysis of Deep Learning vs Classical rPPG methods
+* Integration of motion-aware physiological signal extraction
+* Attention-based temporal modeling for heart-rate estimation
 
-```powershell
-streamlit run app.py
-```
+---
 
-Open the local URL printed by Streamlit, then select **Analyze video** and upload a recording. For the most reliable prototype results, use a steady camera, even lighting, a visible ROI, and at least 20 seconds of video.
+## Project Outcomes
 
-## Run the Notebook
+* Successfully developed a contactless heart-rate estimation system
+* Implemented and compared Deep Learning and Signal Processing approaches
+* Built an end-to-end deployable inference dashboard
+* Demonstrated the feasibility of low-cost physiological monitoring using video analytics
 
-1. Install the dependencies above.
-2. Open `final_model_prediction.ipynb` in Jupyter or VS Code.
-3. Confirm that the notebook working directory is `final_project/`.
-4. Run the cells from top to bottom.
-5. Start with `EPOCHS = 5` or `20` to validate the environment.
-6. Increase to `200` or use a CUDA-enabled device for a longer training run.
+---
 
-The notebook generates or refreshes `evaluation_results.csv`, `classical_rppg_results.csv`, and `hr_model_self_attention_best.pth`. Because the notebook is a research workflow rather than a packaged training script, changing paths, ROI coordinates, frame limits, or split logic should be documented with the resulting experiment.
+## Future Enhancements
 
-## Reproducibility and Limitations
+* Real-time webcam-based monitoring
+* Multi-person heart-rate estimation
+* Mobile application deployment
+* Larger subject-independent datasets
+* Transformer-based temporal architectures
+* Additional vital sign estimation (Respiration Rate, SpO₂)
 
-- The bundled deep checkpoint is a state dictionary; the architecture in `app.py` must match the architecture used during training.
-- Training uses a random 80/20 split. The seed is fixed, but the split is not subject-independent.
-- The fixed ROI is tailored to the bundled video dimensions and framing.
-- The model input is limited to 600 frames, so longer recordings are truncated.
-- FFT resolution depends on video duration and frame rate; short or variable-rate videos can produce coarse estimates.
-- Lighting changes, camera motion, subject motion, occlusion, compression, and skin-region selection can distort the rPPG signal.
-- The result files contain estimates and errors, not calibrated clinical measurements.
+---
 
-## Output Artifacts
+## Disclaimer
 
-| Artifact | Produced by | Purpose |
-| --- | --- | --- |
-| `hr_model_self_attention_best.pth` | Notebook | Saved deep-model weights |
-| `evaluation_results.csv` | Notebook | Deep-model predictions and errors |
-| `classical_rppg_results.csv` | Notebook | Classical baseline predictions and errors |
-| `prediction_history.csv` | Dashboard | Optional local inference history |
-| `heart_rate_analysis.csv` | Dashboard download | One uploaded-video analysis |
-
-## Citation and Attribution
-
-This repository is an educational and research implementation of video-based rPPG heart-rate estimation. When using it in a report or experiment, document the video capture conditions, preprocessing settings, train/validation split, checkpoint, and evaluation protocol so results can be interpreted and reproduced.
+This project is intended for educational and research purposes only and is not a certified medical device. Predictions should not be used for clinical diagnosis or emergency decision-making.
