@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+.jupyter-runtime/
+
+# VS Code
+.vscode/
+
+# Environment Variables
+.env
+
+# Build files
+dist/
+build/

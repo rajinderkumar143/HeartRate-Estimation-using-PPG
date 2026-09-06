@@ -1,0 +1,8 @@
+streamlit>=1.35
+torch
+opencv-python
+numpy
+pandas
+scipy
+scikit-learn
+openpyxl

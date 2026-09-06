@@ -1,0 +1,209 @@
+[I 2026-08-31 01:15:50.981 ServerApp] jupyter_lsp | extension was successfully linked.
+[I 2026-08-31 01:15:50.985 ServerApp] jupyter_server_terminals | extension was successfully linked.
+[I 2026-08-31 01:15:50.988 ServerApp] jupyterlab | extension was successfully linked.
+[I 2026-08-31 01:15:50.993 ServerApp] notebook | extension was successfully linked.
+[I 2026-08-31 01:15:50.998 ServerApp] Writing Jupyter server cookie secret to C:\Users\Admin\Downloads\HeartRate_Project_Fixed\final_project\.jupyter-runtime\jupyter_cookie_secret
+[I 2026-08-31 01:15:51.059 ServerApp] notebook_shim | extension was successfully linked.
+[I 2026-08-31 01:15:51.090 ServerApp] notebook_shim | extension was successfully loaded.
+[I 2026-08-31 01:15:51.094 ServerApp] jupyter_lsp | extension was successfully loaded.
+[I 2026-08-31 01:15:51.095 ServerApp] jupyter_server_terminals | extension was successfully loaded.
+[I 2026-08-31 01:15:51.098 LabApp] JupyterLab extension loaded from C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\jupyterlab
+[I 2026-08-31 01:15:51.098 LabApp] JupyterLab application directory is C:\Users\Admin\AppData\Local\Programs\Python\Python311\share\jupyter\lab
+[I 2026-08-31 01:15:51.100 LabApp] Extension Manager is 'pypi'.
+[I 2026-08-31 01:15:51.314 ServerApp] jupyterlab | extension was successfully loaded.
+[I 2026-08-31 01:15:51.318 ServerApp] notebook | extension was successfully loaded.
+[I 2026-08-31 01:15:51.319 ServerApp] Serving notebooks from local directory: C:\Users\Admin\Downloads\HeartRate_Project_Fixed\final_project
+[I 2026-08-31 01:15:51.319 ServerApp] Jupyter Server 2.21.0 is running at:
+[I 2026-08-31 01:15:51.319 ServerApp] http://localhost:8888/lab?token=a43ca65b5724fca8a9a830fd20a8d79073a3143b453f2ec3
+[I 2026-08-31 01:15:51.320 ServerApp]     http://127.0.0.1:8888/lab?token=a43ca65b5724fca8a9a830fd20a8d79073a3143b453f2ec3
+[I 2026-08-31 01:15:51.320 ServerApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+[C 2026-08-31 01:15:51.327 ServerApp] 
+    
+    To access the server, open this file in a browser:
+        file:///C:/Users/Admin/Downloads/HeartRate_Project_Fixed/final_project/.jupyter-runtime/jpserver-3884-open.html
+    Or copy and paste one of these URLs:
+        http://localhost:8888/lab?token=a43ca65b5724fca8a9a830fd20a8d79073a3143b453f2ec3
+        http://127.0.0.1:8888/lab?token=a43ca65b5724fca8a9a830fd20a8d79073a3143b453f2ec3
+[I 2026-08-31 01:15:51.863 ServerApp] Skipped non-installed server(s): basedpyright, bash-language-server, dockerfile-language-server-nodejs, javascript-typescript-langserver, jedi-language-server, julia-language-server, pyrefly, pyright, python-language-server, python-lsp-server, r-languageserver, sql-language-server, texlab, typescript-language-server, unified-language-server, vscode-css-languageserver-bin, vscode-html-languageserver-bin, vscode-json-languageserver-bin, yaml-language-server
+[I 2026-08-31 01:16:28.457 LabApp] Build is up to date
+[W 2026-08-31 01:16:29.745 ServerApp] 500 PUT /lab/api/workspaces/default?1788119189741 (::1): [WinError 5] Access is denied: 'C:\\Users\\Admin\\.jupyter\\lab'
+[W 2026-08-31 01:16:29.746 LabApp] wrote error: "[WinError 5] Access is denied: 'C:\\\\Users\\\\Admin\\\\.jupyter\\\\lab'"
+[E 2026-08-31 01:16:29.747 LabApp] {
+      "Host": "localhost:8888",
+      "Accept": "*/*",
+      "Referer": "http://localhost:8888/lab",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.135.0 Chrome/148.0.7778.280 Electron/42.8.1 Safari/537.36"
+    }
+[E 2026-08-31 01:16:29.747 LabApp] 500 PUT /lab/api/workspaces/default?1788119189741 (f609de170f6e4eeeaca2266e17d8abbb@::1) 3.05ms referer=http://localhost:8888/lab
+[W 2026-08-31 01:16:30.338 ServerApp] 500 PUT /lab/api/workspaces/default?1788119190334 (::1): [WinError 5] Access is denied: 'C:\\Users\\Admin\\.jupyter\\lab'
+[W 2026-08-31 01:16:30.340 LabApp] wrote error: "[WinError 5] Access is denied: 'C:\\\\Users\\\\Admin\\\\.jupyter\\\\lab'"
+[E 2026-08-31 01:16:30.341 LabApp] {
+      "Host": "localhost:8888",
+      "Accept": "*/*",
+      "Referer": "http://localhost:8888/lab",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.135.0 Chrome/148.0.7778.280 Electron/42.8.1 Safari/537.36"
+    }
+[E 2026-08-31 01:16:30.342 LabApp] 500 PUT /lab/api/workspaces/default?1788119190334 (f609de170f6e4eeeaca2266e17d8abbb@::1) 5.51ms referer=http://localhost:8888/lab
+[W 2026-08-31 01:16:40.313 ServerApp] 500 PUT /lab/api/workspaces/default?1788119200311 (::1): [WinError 5] Access is denied: 'C:\\Users\\Admin\\.jupyter\\lab'
+[W 2026-08-31 01:16:40.313 LabApp] wrote error: "[WinError 5] Access is denied: 'C:\\\\Users\\\\Admin\\\\.jupyter\\\\lab'"
+[E 2026-08-31 01:16:40.314 LabApp] {
+      "Host": "localhost:8888",
+      "Accept": "*/*",
+      "Referer": "http://localhost:8888/lab",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.135.0 Chrome/148.0.7778.280 Electron/42.8.1 Safari/537.36"
+    }
+[E 2026-08-31 01:16:40.314 LabApp] 500 PUT /lab/api/workspaces/default?1788119200311 (f609de170f6e4eeeaca2266e17d8abbb@::1) 2.01ms referer=http://localhost:8888/lab
+[E 2026-08-31 01:16:40.379 ServerApp] Uncaught exception PATCH /api/config/jupyterlabapputilsextensionannouncements?1788119200375 (::1)
+    HTTPServerRequest(protocol='http', host='localhost:8888', method='PATCH', uri='/api/config/jupyterlabapputilsextensionannouncements?1788119200375', version='HTTP/1.1', remote_ip='::1')
+    Traceback (most recent call last):
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\tornado\web.py", line 1886, in _execute
+        result = await result
+                 ^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\jupyter_server\auth\decorator.py", line 71, in inner
+        out = method(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\jupyter_server\services\config\handlers.py", line 41, in patch
+        section = self.config_manager.update(section_name, new_data)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\jupyter_server\services\config\manager.py", line 39, in update
+        return self.write_config_manager.update(section_name, new_data)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\jupyter_server\config_manager.py", line 137, in update
+        self.set(section_name, data)
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\jupyter_server\config_manager.py", line 116, in set
+        self.ensure_config_dir_exists()
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\jupyter_server\config_manager.py", line 67, in ensure_config_dir_exists
+        os.makedirs(self.config_dir, 0o755)
+      File "<frozen os>", line 225, in makedirs
+    PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Admin\\.jupyter\\serverconfig'
+[W 2026-08-31 01:16:40.385 ServerApp] wrote error: 'Unhandled error'
+[E 2026-08-31 01:16:40.386 ServerApp] {
+      "Host": "localhost:8888",
+      "Accept": "*/*",
+      "Referer": "http://localhost:8888/lab",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.135.0 Chrome/148.0.7778.280 Electron/42.8.1 Safari/537.36"
+    }
+[E 2026-08-31 01:16:40.387 ServerApp] 500 PATCH /api/config/jupyterlabapputilsextensionannouncements?1788119200375 (f609de170f6e4eeeaca2266e17d8abbb@::1) 8.13ms referer=http://localhost:8888/lab
+[W 2026-08-31 01:16:40.391 ServerApp] 500 PUT /lab/api/settings/@jupyterlab/apputils-extension:notification?1788119200379 (::1): Failed writing settings (@jupyterlab/apputils-extension:notification): [WinError 5] Access is denied: 'C:/Users/Admin/.jupyter/lab'
+[W 2026-08-31 01:16:40.392 LabApp] wrote error: "Failed writing settings (@jupyterlab/apputils-extension:notification): [WinError 5] Access is denied: 'C:/Users/Admin/.jupyter/lab'"
+[E 2026-08-31 01:16:40.392 LabApp] {
+      "Host": "localhost:8888",
+      "Accept": "*/*",
+      "Referer": "http://localhost:8888/lab",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.135.0 Chrome/148.0.7778.280 Electron/42.8.1 Safari/537.36"
+    }
+[E 2026-08-31 01:16:40.393 LabApp] 500 PUT /lab/api/settings/@jupyterlab/apputils-extension:notification?1788119200379 (f609de170f6e4eeeaca2266e17d8abbb@::1) 5.56ms referer=http://localhost:8888/lab
+[W 2026-08-31 01:16:43.327 ServerApp] The signatures database cannot be opened; maybe it is corrupted or encrypted. You may need to rerun your notebooks to ensure that they are trusted to run Javascript. The old signatures database has been renamed to C:\Users\Admin\AppData\Roaming\jupyter\nbsignatures.db.bak and a new one has been created.
+[W 2026-08-31 01:16:43.327 ServerApp] Failed committing signatures database to disk. You may need to move the database file to a non-networked file system, using config option `NotebookNotary.db_file`. Using in-memory signatures database for the remainder of this session.
+[I 2026-08-31 01:16:43.330 ServerApp] Writing notebook-signing key to C:\Users\Admin\AppData\Roaming\jupyter\notebook_secret
+[E 2026-08-31 01:16:43.331 ServerApp] Uncaught exception GET /api/contents/final_model_prediction.ipynb?type=notebook&content=1&hash=1&contentProviderId=undefined&1788119203284 (::1)
+    HTTPServerRequest(protocol='http', host='localhost:8888', method='GET', uri='/api/contents/final_model_prediction.ipynb?type=notebook&content=1&hash=1&contentProviderId=undefined&1788119203284', version='HTTP/1.1', remote_ip='::1')
+    Traceback (most recent call last):
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\traitlets\traitlets.py", line 652, in get
+        value = obj._trait_values[self.name]
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+    KeyError: 'secret'
+    
+    During handling of the above exception, another exception occurred:
+    
+    Traceback (most recent call last):
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\tornado\web.py", line 1886, in _execute
+        result = await result
+                 ^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\jupyter_server\auth\decorator.py", line 74, in inner
+        return await out
+               ^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\jupyter_server\services\contents\handlers.py", line 157, in get
+        model = await ensure_async(
+                ^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\jupyter_core\utils\__init__.py", line 214, in ensure_async
+        result = await obj
+                 ^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\jupyter_server\services\contents\filemanager.py", line 978, in get
+        model = await self._notebook_model(path, content=content, require_hash=require_hash)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\jupyter_server\services\contents\filemanager.py", line 927, in _notebook_model
+        self.mark_trusted_cells(nb, path)
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\jupyter_server\services\contents\manager.py", line 753, in mark_trusted_cells
+        trusted = self.notary.check_signature(nb)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbformat\sign.py", line 545, in check_signature
+        signature = self.compute_signature(nb)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbformat\sign.py", line 519, in compute_signature
+        hmac = HMAC(self.secret, digestmod=self.digestmod)
+                    ^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\traitlets\traitlets.py", line 705, in __get__
+        return self.get(obj, cls)  # type:ignore[return-value]
+               ^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\traitlets\traitlets.py", line 655, in get
+        default = obj.trait_defaults(self.name)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\traitlets\traitlets.py", line 1904, in trait_defaults
+        return self._get_trait_default_generator(names[0])(self)  # type:ignore[no-any-return]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\traitlets\traitlets.py", line 1263, in __call__
+        return self.func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbformat\sign.py", line 454, in _secret_default
+        self._write_secret_file(secret)
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbformat\sign.py", line 506, in _write_secret_file
+        with Path(self.secret_file).open("wb") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Admin\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1044, in open
+        return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Admin\\AppData\\Roaming\\jupyter\\notebook_secret'
+[W 2026-08-31 01:16:43.341 ServerApp] wrote error: 'Unhandled error'
+[E 2026-08-31 01:16:43.341 ServerApp] {
+      "Host": "localhost:8888",
+      "Accept": "*/*",
+      "Referer": "http://localhost:8888/lab/tree/final_model_prediction.ipynb",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.135.0 Chrome/148.0.7778.280 Electron/42.8.1 Safari/537.36"
+    }
+[E 2026-08-31 01:16:43.342 ServerApp] 500 GET /api/contents/final_model_prediction.ipynb?type=notebook&content=1&hash=1&contentProviderId=undefined&1788119203284 (f609de170f6e4eeeaca2266e17d8abbb@::1) 54.83ms referer=http://localhost:8888/lab/tree/final_model_prediction.ipynb
+[W 2026-08-31 01:16:43.847 ServerApp] 500 PUT /lab/api/workspaces/default?1788119203844 (::1): [WinError 5] Access is denied: 'C:\\Users\\Admin\\.jupyter\\lab'
+[W 2026-08-31 01:16:43.848 LabApp] wrote error: "[WinError 5] Access is denied: 'C:\\\\Users\\\\Admin\\\\.jupyter\\\\lab'"
+[E 2026-08-31 01:16:43.848 LabApp] {
+      "Host": "localhost:8888",
+      "Accept": "*/*",
+      "Referer": "http://localhost:8888/lab/tree/final_model_prediction.ipynb",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.135.0 Chrome/148.0.7778.280 Electron/42.8.1 Safari/537.36"
+    }
+[E 2026-08-31 01:16:43.848 LabApp] 500 PUT /lab/api/workspaces/default?1788119203844 (f609de170f6e4eeeaca2266e17d8abbb@::1) 3.01ms referer=http://localhost:8888/lab/tree/final_model_prediction.ipynb
+[W 2026-08-31 01:16:50.334 ServerApp] 500 PUT /lab/api/workspaces/default?1788119210327 (::1): [WinError 5] Access is denied: 'C:\\Users\\Admin\\.jupyter\\lab'
+[W 2026-08-31 01:16:50.335 LabApp] wrote error: "[WinError 5] Access is denied: 'C:\\\\Users\\\\Admin\\\\.jupyter\\\\lab'"
+[E 2026-08-31 01:16:50.335 LabApp] {
+      "Host": "localhost:8888",
+      "Accept": "*/*",
+      "Referer": "http://localhost:8888/lab/tree/final_model_prediction.ipynb",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.135.0 Chrome/148.0.7778.280 Electron/42.8.1 Safari/537.36"
+    }
+[E 2026-08-31 01:16:50.336 LabApp] 500 PUT /lab/api/workspaces/default?1788119210327 (f609de170f6e4eeeaca2266e17d8abbb@::1) 2.09ms referer=http://localhost:8888/lab/tree/final_model_prediction.ipynb
+[W 2026-08-31 01:16:51.260 ServerApp] 500 PUT /lab/api/workspaces/default?1788119211247 (::1): [WinError 5] Access is denied: 'C:\\Users\\Admin\\.jupyter\\lab'
+[W 2026-08-31 01:16:51.261 LabApp] wrote error: "[WinError 5] Access is denied: 'C:\\\\Users\\\\Admin\\\\.jupyter\\\\lab'"
+[E 2026-08-31 01:16:51.263 LabApp] {
+      "Host": "localhost:8888",
+      "Accept": "*/*",
+      "Referer": "http://localhost:8888/lab/tree/final_model_prediction.ipynb",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.135.0 Chrome/148.0.7778.280 Electron/42.8.1 Safari/537.36"
+    }
+[E 2026-08-31 01:16:51.264 LabApp] 500 PUT /lab/api/workspaces/default?1788119211247 (f609de170f6e4eeeaca2266e17d8abbb@::1) 4.26ms referer=http://localhost:8888/lab/tree/final_model_prediction.ipynb
+[W 2026-08-31 01:17:00.375 ServerApp] 500 PUT /lab/api/workspaces/default?1788119220372 (::1): [WinError 5] Access is denied: 'C:\\Users\\Admin\\.jupyter\\lab'
+[W 2026-08-31 01:17:00.376 LabApp] wrote error: "[WinError 5] Access is denied: 'C:\\\\Users\\\\Admin\\\\.jupyter\\\\lab'"
+[E 2026-08-31 01:17:00.377 LabApp] {
+      "Host": "localhost:8888",
+      "Accept": "*/*",
+      "Referer": "http://localhost:8888/lab/tree/final_model_prediction.ipynb",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.135.0 Chrome/148.0.7778.280 Electron/42.8.1 Safari/537.36"
+    }
+[E 2026-08-31 01:17:00.377 LabApp] 500 PUT /lab/api/workspaces/default?1788119220372 (f609de170f6e4eeeaca2266e17d8abbb@::1) 4.00ms referer=http://localhost:8888/lab/tree/final_model_prediction.ipynb
+[W 2026-08-31 01:17:10.390 ServerApp] 500 PUT /lab/api/workspaces/default?1788119230387 (::1): [WinError 5] Access is denied: 'C:\\Users\\Admin\\.jupyter\\lab'
+[W 2026-08-31 01:17:10.391 LabApp] wrote error: "[WinError 5] Access is denied: 'C:\\\\Users\\\\Admin\\\\.jupyter\\\\lab'"
+[E 2026-08-31 01:17:10.391 LabApp] {
+      "Host": "localhost:8888",
+      "Accept": "*/*",
+      "Referer": "http://localhost:8888/lab/tree/final_model_prediction.ipynb",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.135.0 Chrome/148.0.7778.280 Electron/42.8.1 Safari/537.36"
+    }
+[E 2026-08-31 01:17:10.392 LabApp] 500 PUT /lab/api/workspaces/default?1788119230387 (f609de170f6e4eeeaca2266e17d8abbb@::1) 2.01ms referer=http://localhost:8888/lab/tree/final_model_prediction.ipynb
