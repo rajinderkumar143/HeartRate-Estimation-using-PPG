@@ -116,7 +116,7 @@ def get_roi(frame: np.ndarray) -> np.ndarray:
     return roi
 
 
-def inspect_video(video_path: str) -> tuple[dict, np.ndarray]:
+def inspect_video(video_path: str) -> tuple[dict, np.ndarray, np.ndarray]:
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
         raise ValueError("The uploaded file could not be read as a video.")

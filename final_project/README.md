@@ -12,6 +12,14 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+## Deploy on Streamlit Community Cloud
+
+1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with GitHub and authorize access to this repository.
+2. Choose **Create app**, select this repository and the `main` branch.
+3. Set **Main file path** to `final_project/app.py`, then deploy.
+
+The app's dependencies are defined in `final_project/requirements.txt`. The deployed app uses CPU inference; uploaded videos and saved history are processed on the app instance and should not be treated as durable storage.
+
 For model training and the full signal-processing walkthrough, open `final_model_prediction.ipynb` and run its cells from top to bottom. Begin with a small epoch count such as 5 or 20 before attempting the 200-epoch configuration.
 
 ## Main Components

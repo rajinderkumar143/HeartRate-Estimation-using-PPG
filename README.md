@@ -534,11 +534,17 @@ pip install -r requirements.txt
 
 # ▶️ Running the Application
 
-Start the Streamlit dashboard using:
+Start the Streamlit dashboard from the project folder using:
 
 ```bash
-streamlit run dashboard/app.py
+cd final_project
+pip install -r requirements.txt
+streamlit run app.py
 ```
+
+## Deploy on Streamlit Community Cloud
+
+Create a new app from this repository's `main` branch and set the main file path to `final_project/app.py`. Streamlit Community Cloud will install dependencies from `final_project/requirements.txt`. See [`final_project/README.md`](final_project/README.md) for deployment details and runtime limitations.
 
 The application provides an interactive interface for:
 
